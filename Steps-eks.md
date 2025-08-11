@@ -61,19 +61,22 @@ eksctl version
 ## Create EKS CLUSTER
 
 ```bash
-eksctl create cluster --name=my-eks22 \
-                      --region=ap-south-1 \
-                      --zones=ap-south-1a,ap-south-1b \
+eksctl create cluster --name=my-Efemena \
+                      --region=eu-west-2 \
+                      --zones=eu-west-2a,eu-west-2b \
                       --version=1.30 \
                       --without-nodegroup
 
+To grant permission to IAM role
+
 eksctl utils associate-iam-oidc-provider \
-    --region ap-south-1 \
-    --cluster my-eks22 \
+    --region eu-west-2 \
+    --cluster my-Efemena \
     --approve
 
-eksctl create nodegroup --cluster=my-eks22 \
-                       --region=ap-south-1 \
+
+eksctl create nodegroup --cluster=my-Efemena \
+                       --region=eu-west-2 \
                        --name=node2 \
                        --node-type=t3.medium \
                        --nodes=3 \
@@ -81,7 +84,7 @@ eksctl create nodegroup --cluster=my-eks22 \
                        --nodes-max=4 \
                        --node-volume-size=20 \
                        --ssh-access \
-                       --ssh-public-key=Key \
+                       --ssh-public-key=tier-1 \
                        --managed \
                        --asg-access \
                        --external-dns-access \
